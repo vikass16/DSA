@@ -1,22 +1,22 @@
 class Solution {
     public int[] productExceptSelf(int[] nums) {
-        int[] ans = new int[nums.length];
-
-        for(int i=0; i<nums.length; i++){
-            ans[i] = 1;
+        int n = nums.length;
+        int[] mul = new int[n];
+        for(int i=0; i<n; i++){
+            mul[i] = 1;
         }
 
-        int left =1;
-        for(int i=0; i<nums.length; i++){
-            ans[i] *= left;
+        int left = 1;
+        for(int i=0; i<n; i++){
+            mul[i] *= left;
             left *= nums[i];
         }
 
         int right = 1;
-        for(int i=nums.length-1; i>=0; i--){
-            ans[i] *= right;
+        for(int i=n-1; i>=0; i--){
+            mul[i] *= right;
             right *= nums[i];
         }
-        return ans;
+        return mul;
     }
 }
