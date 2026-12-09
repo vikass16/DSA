@@ -1,12 +1,11 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int maxSum = Integer.MIN_VALUE;
-        int currentSum = 0;
-        for(int n:nums){
-            currentSum += n;
-            currentSum = Math.max(currentSum, n);
-            maxSum = Math.max(maxSum, currentSum);
+        int globalMax = Integer.MIN_VALUE;
+        int localMax = 0;
+        for(int n : nums){
+            localMax = Math.max(localMax+n, n);
+            globalMax = Math.max(globalMax, localMax);
         }
-        return maxSum;
+        return globalMax;
     }
 }
